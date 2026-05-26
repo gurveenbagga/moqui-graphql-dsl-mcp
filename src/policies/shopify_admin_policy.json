@@ -1,0 +1,18 @@
+{
+  "api": "admin",
+  "naming": {
+    "enforceNounSuffix": "GraphqlDsl",
+    "enforceCamelCase": true
+  },
+  "mutations": {
+    "alwaysIncludeUserErrors": true,
+    "alwaysIncludeIdOnCreate": true
+  },
+  "connections": {
+    "maxPageLimit": 250,
+    "enforcePageInfo": true
+  },
+  "defaults": {
+    "enforceVariables": true
+  }
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<services xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://moqui.org/xsd/service-definition-3.xsd">
+
+
+    <service verb="build" noun="ProductByIdValidatedGraphqlDsl">
+        <in-parameters><parameter name="id" required="true"/></in-parameters>
+        <out-parameters><parameter name="queryText"/><parameter name="variables" type="Map"/></out-parameters>
+        <actions><script><![CDATA[
+            import co.hotwax.shopify.graphql.GraphqlFacade
+            def result = GraphqlFacade.root("product").operation("QUERY").name("ProductByIdValidatedGraphqlDsl").argVar("id","id","ID",true,id).select { field("id") field("title") }.build()
+            queryText = result.query
+            variables = result.variables
+        ]]></script></actions>
+    </service>
+
+
+    <service verb="build" noun="TestGraphqlDsl">
+        <in-parameters><parameter name="id" required="true"/></in-parameters>
+        <out-parameters><parameter name="queryText"/><parameter name="variables" type="Map"/></out-parameters>
+        <actions><script><![CDATA[
+            import co.hotwax.shopify.graphql.GraphqlFacade
+            def result = GraphqlFacade.root("product").operation("QUERY").name("TestGraphqlDsl").argVar("id","id","ID",true,id).select { field("id") field("title") }.build()
+            queryText = result.query
+            variables = result.variables
+        ]]></script></actions>
+    </service>
+</services>
